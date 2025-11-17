@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>بوابة البوتات - داعمك لتنافس</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f7f7f7, #e0f7fa);
+      text-align: center;
+      padding: 50px;
+      color: #333;
+    }
+
+    .container {
+      background-color: #ffffff;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #00796B;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      width: 80%;
+      max-width: 400px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      margin: 10px;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(to right, #4CAF50, #26A69A);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #26A69A, #4CAF50);
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #777;
+    }
+
+    .footer span {
+      display: block;
+      margin: 5px 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>أهلاً و سهلاً بكم في داعمك لتنافس</h1>
+    <p>نحن من مدرسة عاتكة بنت عبد المطلب بالمفارجة، نسعى لخدمتكم لتحقيق أعلى الدرجات بإذن الله في اختبارات نافس.</p>
+    
+    <p>الرجاء إدخال اسمك ثم اختيار المادة:</p>
+    <input type="text" id="username" placeholder="أدخل اسمك">
+
+    <div>
+      <button onclick="goToBot('linguistics')">لغتي</button>
+      <button onclick="goToBot('math')">رياضيات</button>
+      <button onclick="goToBot('science')">علوم</button>
+    </div>
+
+    <div class="footer">
+      <span>تنفيذ المعلمة: لطيفه الشمراني</span>
+      <span>مديرة المدرسة: رباب الغامدي</span>
+    </div>
+  </div>
+
+  <script>
+    const bots = {
+      linguistics: "https://app.botpress.cloud/super-team",
+      math: "https://app.botpress.cloud/super-team",
+      science: "https://app.botpress.cloud/super-team"
+    };
+
+    function goToBot(subject) {
+      const name = document.getElementById("username").value.trim();
+      if (!name) {
+        alert("الرجاء إدخال الاسم أولاً!");
+        return;
+      }
+      const url = bots[subject] + "?user=" + encodeURIComponent(name);
+      window.location.href = url;
+    }
+  </script>
+</body>
